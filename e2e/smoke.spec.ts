@@ -190,6 +190,37 @@ test("收藏航線會存入 localStorage 並喺重載後保留", async ({ page }
   await expect(page.getByTestId("route-chip-central-cheungchau")).toContainText("★");
 });
 
+test("尾班回程守護：預設回程方向、揀航線／方向、倒數、.ics 下載同分享掣", async ({ page }) => {
+  await gotoApp(page);
+  const guard = page.getByTestId("last-ferry-guard");
+  await expect(guard).toBeVisible();
+  await expect(guard).toContainText("尾班回程守護");
+  // Board defaults to Central → Cheung Chau, so the guard points at the
+  // return leg Cheung Chau → Central.
+  await expect(page.getByTestId("guard-dir-1")).toHaveAttribute("aria-pressed", "true");
+  await expect(guard).toContainText("長洲 → 中環");
+  await expect(page.getByTestId("guard-last-time")).toHaveText(/^\d{2}:\d{2}$/);
+  await expect(page.getByTestId("guard-countdown")).toHaveText(/^\d{2,}:\d{2}:\d{2}$/);
+  await expect(page.getByTestId("guard-level")).toBeVisible();
+  await expect(page.getByTestId("guard-status")).toBeVisible();
+
+  // Pick another return route + direction inside the guard.
+  await page.getByTestId("guard-route-select").selectOption("central-muiwo");
+  await page.getByTestId("guard-dir-1").click();
+  await expect(guard).toContainText("梅窩 → 中環");
+  await expect(page.getByTestId("guard-last-time")).toHaveText(/^\d{2}:\d{2}$/);
+
+  // Reminder lead time is selectable; .ics download fires with a .ics name.
+  await page.getByTestId("guard-reminder-select").selectOption("30");
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByTestId("guard-download-ics").click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(/^ferrypulse-last-ferry-central-muiwo-\d{4}-\d{2}-\d{2}\.ics$/);
+  await expect(page.getByTestId("guard-feedback")).toBeVisible();
+
+  await expect(page.getByTestId("guard-share")).toBeVisible();
+});
+
 test("API 回傳 20 條官方航線同公眾假期資料", async ({ request }) => {
   const res = await request.get("/api/ferry");
   expect(res.status()).toBe(200);

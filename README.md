@@ -44,6 +44,14 @@ Live: **https://ferrypulse-hk.vercel.app**
 ### 天文台警告 · HKO marine & wind alerts
 - 讀取天文台 `warnsum`：強烈季候風信號、熱帶氣旋警告信號、雷暴、暴雨（黃／紅／黑）、寒冷、酷熱、火災危險等；海事相關警告會加註對渡輪服務嘅影響提示。
 
+### 尾班回程守護 · Return last-ferry guard
+- 登船板下面嘅「🛟 尾班回程守護」預設指向你而家睇緊航線嘅**回程方向**（例如板面係中環→長洲，守護就係長洲→中環），亦可喺守護入面獨立揀任何一條航線同回程方向。
+- 即時顯示今日（跟實際日子班次，公眾假期自動跟 1823 假期表）**尾班回程船時間、船種、上船碼頭、HH:MM:SS 倒數**、該服務日仲有幾多班同尾二班時間；警告分四級：🟢 時間充裕／🟡 兩小時內／🟠 一小時內／🔴 30 分鐘內即將開出。尾班船係翌日凌晨（例如 00:30 +1）會標明。
+- 今日尾班已開出、或者今日該方向根本冇船（例如平日不設啟德開出班次）時，會自動跳去**下一服務日嘅尾班船**並講明，唔會空白。
+- **日曆提醒**：揀開船前 30／60／90／120 分鐘，一撳下載 `.ics`（含 `VALARM`、上船碼頭同班次表日子），匯入手機日曆即會響鬧提醒去碼頭；提醒時間已過會事先提示。
+- **分享**：一撳用 Web Share 分享尾班船時間畀同行朋友，唔支援嘅瀏覽器自動改為複製到剪貼簿。
+- 全部用返現有官方時間表資料計算，冇新增外部數據。
+
 ### 收藏・雙語 · Favourites & bilingual TC/EN
 - 心星收藏航線（`localStorage`：`ferrypulse-hk:favorites`），重載後保留，路線掣同目錄卡即時同步。
 - 繁體中文／English 一撳切換（所有介面、日期、警告、旗標都有雙語）。
@@ -118,6 +126,7 @@ src/
     Header.tsx            sticky header：HKT 時鐘、日子班次、語言、數據狀態
     WarningStrip.tsx      天文台警告
     DepartureBoard.tsx    分瓣登船板（快船／普通渡輪倒數、尾班船）
+    LastFerryGuard.tsx    尾班回程守護（揀回程航線／方向、倒數警告、.ics 下載、分享）
     SplitFlap.tsx         Solari 分瓣字粒（純 CSS 動畫）
     RouteMap.tsx          Leaflet 航線及碼頭地圖
     DayToggle.tsx         平日／星期六 vs 星期日及公眾假期 + 自動
@@ -132,6 +141,7 @@ src/
     build.ts              官方 CSV → ClientRoute 班次表／票價
     feed.ts               即時抓取 + 記憶體快取 + 快照後備（TD／Sun Ferry／1823／HKO）
     schedule.ts           HKT epoch 計算、日子班次、下一班、尾班
+    last-ferry.ts         尾班回程守護邏輯、警告級別、.ics 生成、分享文字
     fare.ts               票價查詢、樂悠咭 $2/20%、團體總計
     i18n.ts / route-order.ts  雙語標籤與分區次序
     source-manifest.json  官方 CSV 清單同 URL
@@ -140,6 +150,7 @@ scripts/
   build-snapshots.mjs     重新抓官方快照（npm run snapshots）
   shoot.mjs               本機截圖
 tests/ferry.test.ts       Vitest 單元測試
+tests/last-ferry.test.ts  尾班回程守護／.ics／分享文字單元測試
 e2e/smoke.spec.ts         Playwright E2E（3 viewports）
 ```
 

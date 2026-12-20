@@ -8,6 +8,7 @@ import DepartureBoard from "./DepartureBoard";
 import FareCalculator from "./FareCalculator";
 import Footer from "./Footer";
 import Header from "./Header";
+import LastFerryGuard from "./LastFerryGuard";
 import RouteDirectory from "./RouteDirectory";
 import TimetablePanel from "./TimetablePanel";
 import WarningStrip from "./WarningStrip";
@@ -216,6 +217,18 @@ export default function FerryPulseApp({ dataset }: { dataset: FerryDataset }) {
             onSwapDir={() => setDirIndex((d) => (d === 0 ? 1 : 0))}
           />
         </div>
+
+        {/* ---------------------------------------------------------- */}
+        {/* Return last-ferry guard                                    */}
+        {/* ---------------------------------------------------------- */}
+        <LastFerryGuard
+          routes={orderedRoutes}
+          boardRoute={route}
+          boardDirIndex={dirIndex}
+          nowMs={nowMs}
+          holidayDates={holidayDates}
+          lang={lang}
+        />
 
         {/* ---------------------------------------------------------- */}
         {/* Map (left) + timetable & fare calculator (right)           */}
