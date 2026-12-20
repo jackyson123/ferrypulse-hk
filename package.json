@@ -1,0 +1,54 @@
+{
+  "name": "ferrypulse-hk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FerryPulse HK — Hong Kong outlying-island & harbour ferry live departure board: split-flap countdowns for fast and ordinary ferries, official Transport Department timetables and fares, automatic public-holiday schedule detection, pier route map and group fare calculator.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "snapshots": "node scripts/build-snapshots.mjs"
+  },
+  "dependencies": {
+    "leaflet": "1.9.4",
+    "next": "15.5.29",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-leaflet": "5.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/leaflet": "^1.9.20",
+    "@types/node": "^22.12.0",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.1",
+    "autoprefixer": "10.4.20",
+    "eslint": "9.39.1",
+    "eslint-config-next": "15.5.29",
+    "postcss": "8.5.34",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "keywords": [
+    "hong-kong",
+    "ferry",
+    "timetable",
+    "fare",
+    "cheung-chau",
+    "mui-wo",
+    "transport-department",
+    "data-gov-hk",
+    "nextjs",
+    "leaflet"
+  ]
+}

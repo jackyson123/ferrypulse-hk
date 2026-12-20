@@ -1,0 +1,325 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy-950: #061224;
+  --navy-900: #0b1f3a;
+  --brass-500: #d4a853;
+  color-scheme: dark;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--navy-950);
+  background-image:
+    radial-gradient(1100px 560px at 8% -10%, rgba(42, 100, 163, 0.34), transparent 62%),
+    radial-gradient(900px 480px at 96% -8%, rgba(212, 168, 83, 0.16), transparent 60%),
+    radial-gradient(800px 500px at 50% 112%, rgba(44, 125, 160, 0.18), transparent 70%);
+  background-attachment: fixed;
+  color: #e8eef7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Faint nautical chart grid behind everything */
+.chart-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 8%, transparent 70%);
+  pointer-events: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Split-flap departure board                                          */
+/* ------------------------------------------------------------------ */
+.flap-tile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--flap-w, 44px);
+  height: var(--flap-h, 62px);
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, #1a2637 0%, #0b1422 49.5%, #070e19 50.5%, #0d1726 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    0 3px 8px rgba(0, 0, 0, 0.55);
+  color: var(--flap-ink, #f6e7c4);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  font-size: var(--flap-fs, 34px);
+  line-height: 1;
+  perspective: 420px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.flap-tile::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 0.5px);
+  height: 1px;
+  background: rgba(0, 0, 0, 0.72);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+.flap-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, transparent 42%);
+  pointer-events: none;
+}
+
+.flap-glyph {
+  display: inline-block;
+  transform-origin: 50% 50%;
+  animation: flapIn 320ms cubic-bezier(0.2, 0, 0, 1) both;
+  backface-visibility: hidden;
+}
+
+.flap-tile[data-dim="true"] .flap-glyph {
+  opacity: 0.32;
+}
+
+.flap-tile[data-accent="gold"] {
+  --flap-ink: #f3cf85;
+}
+
+.flap-tile[data-accent="cream"] {
+  --flap-ink: #f6ecd6;
+}
+
+.flap-tile[data-accent="sea"] {
+  --flap-ink: #9ad9ec;
+}
+
+.flap-sep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--flap-h, 62px);
+  color: var(--brass-500);
+  font-weight: 700;
+  font-size: calc(var(--flap-fs, 34px) * 0.8);
+  padding: 0 2px;
+}
+
+@keyframes flapIn {
+  0% {
+    transform: rotateX(-88deg);
+    opacity: 0.25;
+  }
+  58% {
+    transform: rotateX(9deg);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+/* Thin brass rule with a moving sheen */
+.brass-rule {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 168, 83, 0.65), transparent);
+  overflow: hidden;
+}
+
+.brass-rule::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, rgba(247, 233, 200, 0.85), transparent);
+  animation: sheen 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Light card surface on the navy page */
+.surface-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
+  color: #0e1b2e;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 22px 50px -30px rgba(2, 10, 24, 0.75);
+}
+
+.surface-card-dark {
+  background:
+    linear-gradient(165deg, rgba(16, 43, 78, 0.86) 0%, rgba(6, 18, 36, 0.96) 62%),
+    #061224;
+  border: 1px solid rgba(212, 168, 83, 0.28);
+  box-shadow:
+    0 30px 70px -34px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Ticket perforation / dashed divider */
+.perf-line {
+  border-top: 1px dashed rgba(14, 27, 46, 0.22);
+}
+
+/* Horizontal scroll strip without visible scrollbar */
+.scroll-strip {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scroll-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Leaflet dark styling                                                */
+/* ------------------------------------------------------------------ */
+.leaflet-container {
+  background: #081726 !important;
+  font-family: inherit;
+}
+
+.leaflet-control-attribution {
+  background: rgba(6, 18, 36, 0.72) !important;
+  color: #8ba3bf !important;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+  border-radius: 6px 0 0 0;
+}
+
+.leaflet-control-attribution a {
+  color: #b9cde3 !important;
+}
+
+.leaflet-bar a {
+  background: rgba(9, 27, 49, 0.92) !important;
+  color: #e8eef7 !important;
+  border-bottom-color: rgba(212, 168, 83, 0.25) !important;
+}
+
+.leaflet-bar a:hover {
+  background: #102b4e !important;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #f8fafd !important;
+  color: #0e1b2e !important;
+  border-radius: 12px !important;
+  box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.65) !important;
+}
+
+.leaflet-popup-content {
+  margin: 10px 12px !important;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.leaflet-tooltip.pier-label {
+  background: rgba(6, 18, 36, 0.92);
+  border: 1px solid rgba(212, 168, 83, 0.5);
+  color: #f6ecd6;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 8px;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.6);
+}
+
+.leaflet-tooltip.pier-label::before {
+  display: none;
+}
+
+/* Map pier pins */
+.pier-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #102b4e;
+  border: 2px solid #86c5d8;
+  color: #dbeaf7;
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.pier-pin.pier-home {
+  background: #d4a853;
+  border-color: #f7e9c8;
+  color: #0b1f3a;
+  box-shadow: 0 0 0 4px rgba(212, 168, 83, 0.25), 0 3px 8px rgba(0, 0, 0, 0.55);
+}
+
+.pier-pin.pier-active {
+  background: #f0d79d;
+  border-color: #0b1f3a;
+  color: #0b1f3a;
+  box-shadow: 0 0 0 5px rgba(212, 168, 83, 0.35), 0 3px 10px rgba(0, 0, 0, 0.6);
+}
+
+.route-line-animated {
+  stroke-dasharray: 8 6;
+  animation: dashFlow 1.6s linear infinite;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+/* Switches / steppers */
+.stepper-btn {
+  @apply inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-300 bg-white text-lg font-semibold text-navy-900 transition active:scale-95 disabled:opacity-35;
+  transition-duration: 140ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.stepper-btn:hover:not(:disabled) {
+  background: #eef3f9;
+  border-color: #94a3b8;
+}
+
+.pill-tab {
+  @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid #e3bd72;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

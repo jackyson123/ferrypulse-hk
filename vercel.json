@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "regions": ["hkg1"],
+  "functions": {
+    "src/app/api/**/route.ts": {
+      "regions": ["hkg1"],
+      "maxDuration": 20
+    }
+  }
+}
